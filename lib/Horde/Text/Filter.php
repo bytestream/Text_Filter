@@ -87,8 +87,7 @@ class Horde_Text_Filter
             /* preg_replace complex patterns. */
             if (isset($patterns['regexp'])) {
                 $new_text = preg_replace(array_keys($patterns['regexp']), array_values($patterns['regexp']), $text);
-                if (strlen($new_text) ||
-                    (preg_last_error() != PREG_BACKTRACK_LIMIT_ERROR)) {
+                if (!is_null($new_text)) {
                     $text = $new_text;
                 }
             }
@@ -96,9 +95,8 @@ class Horde_Text_Filter
             /* preg_replace_callback complex patterns. */
             if (isset($patterns['regexp_callback'])) {
                 foreach ($patterns['regexp_callback'] as $key => $val) {
-                    $new_text = preg_replace_callback($key, $val, $text) ?? '';
-                    if (strlen($new_text) ||
-                        (preg_last_error() != PREG_BACKTRACK_LIMIT_ERROR)) {
+                    $new_text = preg_replace_callback($key, $val, $text);
+                    if (!is_null($new_text)) {
                         $text = $new_text;
                     }
                 }
